@@ -17,33 +17,25 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Hero — brand + one value prop + CTA + dominant image */}
+      {/* Hero — value prop + CTA + full-bleed consultation image */}
       <section className="relative min-h-[88vh] overflow-hidden bg-ink text-white">
         <Image
-          src="/images/industries/trucking-hero.webp"
-          alt="Trucking industry — RS2000 on-location tax consulting"
+          src="/images/home-consult.webp"
+          alt="In-home tax consultation with RS2000 Tax Consultants"
           fill
           priority
           className="object-cover object-center"
           sizes="100vw"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/70 to-ink/25"
+          className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/70 to-ink/85"
           aria-hidden
         />
         <div className="texture-grain absolute inset-0 opacity-20" aria-hidden />
 
-        <div className="relative mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6 lg:justify-center lg:px-8 lg:pb-24">
+        <div className="relative mx-auto flex min-h-[88vh] max-w-7xl flex-col items-start justify-center px-4 py-24 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <Image
-              src="/images/logo.webp"
-              alt={`${site.name} logo`}
-              width={280}
-              height={106}
-              priority
-              className="h-16 w-auto sm:h-20"
-            />
-            <h1 className="mt-6 font-display text-4xl leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="font-display text-4xl leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
               {site.valueProp}
             </h1>
             <p className="mt-5 max-w-xl text-lg text-white/80">
