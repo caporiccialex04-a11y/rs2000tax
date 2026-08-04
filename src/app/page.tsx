@@ -35,10 +35,16 @@ export default function HomePage() {
 
         <div className="relative mx-auto flex min-h-[88vh] max-w-7xl flex-col items-start justify-center px-4 py-24 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <h1 className="font-display text-4xl leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl">
-              <span className="block">RS 2000 Tax Consultants Inc.</span>
-              <span className="mt-3 block">Stress Less.</span>
-              <span className="block">File with Confidence.</span>
+            <h1 className="font-display tracking-tight">
+              <span className="block text-sm font-semibold uppercase tracking-[0.18em] text-white/70 sm:text-base">
+                RS 2000 Tax Consultants Inc.
+              </span>
+              <span className="mt-4 block text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">
+                Stress Less.
+              </span>
+              <span className="mt-1 block text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">
+                File with Confidence.
+              </span>
             </h1>
             <p className="mt-5 max-w-xl text-lg text-white/80">
               Tax planning and preparation for trucking, small-to-medium
