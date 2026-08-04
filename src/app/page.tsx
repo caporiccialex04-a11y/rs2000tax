@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { CtaBand } from "@/components/CtaBand";
+import { HeroCarousel } from "@/components/HeroCarousel";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import {
@@ -12,28 +13,47 @@ import {
   testimonials,
 } from "@/lib/content";
 
+const heroSlides = [
+  {
+    src: "/images/hero/consult-handshake.webp",
+    alt: "Professionals shaking hands over financial documents during a consultation",
+  },
+  {
+    src: "/images/hero/farm-tax-desk.webp",
+    alt: "Farm tax desk with calculator, forms, receipts, and tractor in the background",
+  },
+  {
+    src: "/images/hero/woodworker.webp",
+    alt: "Small business owner working at a table saw in a woodworking shop",
+  },
+  {
+    src: "/images/hero/red-semi-truck.webp",
+    alt: "Red semi-truck hauling freight on a mountain highway",
+  },
+  {
+    src: "/images/hero/tractor-harvest.webp",
+    alt: "Red tractor pulling grain wagons through a harvested field at sunrise",
+  },
+] as const;
+
 export default function HomePage() {
   const featuredServices = services.slice(0, 4);
 
   return (
     <>
-      {/* Hero — value prop + CTA + full-bleed consultation image */}
+      {/* Hero — brand taglines + auto-rotating industry imagery */}
       <section className="relative min-h-[88vh] overflow-hidden bg-ink text-white">
-        <Image
-          src="/images/home-consult.webp"
-          alt="In-home tax consultation with RS2000 Tax Consultants"
-          fill
-          priority
-          className="object-cover object-center"
-          sizes="100vw"
-        />
+        <HeroCarousel slides={[...heroSlides]} />
         <div
-          className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/70 to-ink/85"
+          className="absolute inset-0 z-[1] bg-gradient-to-b from-ink/80 via-ink/70 to-ink/85"
           aria-hidden
         />
-        <div className="texture-grain absolute inset-0 opacity-20" aria-hidden />
+        <div
+          className="texture-grain absolute inset-0 z-[1] opacity-20"
+          aria-hidden
+        />
 
-        <div className="relative mx-auto flex min-h-[88vh] max-w-7xl flex-col items-start justify-center px-4 py-24 sm:px-6 lg:px-8">
+        <div className="relative z-[2] mx-auto flex min-h-[88vh] max-w-7xl flex-col items-start justify-center px-4 py-24 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <h1 className="font-display tracking-tight">
               <span className="block text-sm font-semibold uppercase tracking-[0.18em] text-white/70 sm:text-base">
