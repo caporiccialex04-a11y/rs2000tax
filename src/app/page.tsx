@@ -44,29 +44,39 @@ export default function HomePage() {
       {/* Hero — brand taglines + auto-rotating industry imagery */}
       <section className="relative min-h-[88vh] overflow-hidden bg-ink text-white">
         <HeroCarousel slides={[...heroSlides]} />
+        {/* Base wash — keeps imagery visible while lifting midtones */}
         <div
-          className="absolute inset-0 z-[1] bg-gradient-to-b from-ink/80 via-ink/70 to-ink/85"
+          className="absolute inset-0 z-[1] bg-ink/55"
+          aria-hidden
+        />
+        {/* Left-weighted scrim — guarantees copy contrast on bright slides / dim displays */}
+        <div
+          className="absolute inset-0 z-[1] bg-gradient-to-r from-ink via-ink/88 to-ink/35 sm:via-ink/80 sm:to-ink/25"
           aria-hidden
         />
         <div
-          className="texture-grain absolute inset-0 z-[1] opacity-20"
+          className="absolute inset-0 z-[1] bg-gradient-to-b from-ink/50 via-transparent to-ink/75"
+          aria-hidden
+        />
+        <div
+          className="texture-grain absolute inset-0 z-[1] opacity-25"
           aria-hidden
         />
 
         <div className="relative z-[2] mx-auto flex min-h-[88vh] max-w-7xl flex-col items-start justify-center px-4 py-24 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
+          <div className="hero-copy max-w-2xl">
             <h1 className="font-display tracking-tight">
-              <span className="block text-sm font-semibold uppercase tracking-[0.18em] text-white/70 sm:text-base">
+              <span className="block text-sm font-semibold uppercase tracking-[0.18em] text-white/90 sm:text-base">
                 RS 2000 Tax Consultants Inc.
               </span>
-              <span className="mt-4 block text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">
+              <span className="mt-4 block text-4xl leading-[1.1] text-white sm:text-5xl lg:text-6xl">
                 Stress Less.
               </span>
-              <span className="mt-1 block text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">
+              <span className="mt-1 block text-4xl leading-[1.1] text-white sm:text-5xl lg:text-6xl">
                 File with Confidence.
               </span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-white/80">
+            <p className="mt-5 max-w-xl text-lg text-white/95">
               Tax planning and preparation for trucking, small-to-medium
               business, and farming — servicing {site.serviceArea} since{" "}
               {site.since}.
@@ -80,7 +90,7 @@ export default function HomePage() {
               </Link>
               <a
                 href={`tel:${site.tollFree}`}
-                className="rounded-md border border-white/35 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                className="rounded-md border border-white/55 bg-ink/45 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-ink/60"
               >
                 Call {site.tollFree}
               </a>
